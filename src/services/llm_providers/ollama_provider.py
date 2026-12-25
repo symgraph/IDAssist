@@ -113,8 +113,9 @@ class OllamaProvider(BaseLLMProvider):
             # Add tools if present (transform to Ollama-compatible format)
             if request.tools:
                 transformed_tools = self._transform_tools_for_ollama(request.tools)
+                # Don't also set "format": "json": it makes the model answer with
+                # JSON text instead of native tool calls.
                 payload["tools"] = transformed_tools
-                payload["format"] = "json"  # Request JSON format for better tool calling
 
             # Make API call
             url = f"{self.url}/api/chat"
@@ -273,8 +274,9 @@ class OllamaProvider(BaseLLMProvider):
             # Add tools if present (transform to Ollama-compatible format)
             if request.tools:
                 transformed_tools = self._transform_tools_for_ollama(request.tools)
+                # Don't also set "format": "json": it makes the model answer with
+                # JSON text instead of native tool calls.
                 payload["tools"] = transformed_tools
-                payload["format"] = "json"  # Request JSON format for better tool calling
 
             # Make streaming API call
             url = f"{self.url}/api/chat"
